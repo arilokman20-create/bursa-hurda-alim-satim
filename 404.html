@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<script src="https://anticlick.com.tr/anticlick.js" data-key="cf_live_39a532e43b3b23dd668a39bc4420ee3cbf41" data-campaign="ozmetal" data-protect-gtag="true" data-protect-forms="true" data-honeypot="false" data-ga4-event="true" async></script>
+<script src="https://anticlick.com.tr/anticlick.js" data-key="cf_live_39a532e43b3b23dd668a39bc4420ee3cbf41" data-campaign="ozmetal" data-protect-forms="true" data-honeypot="false" data-ga4-event="true" data-phone-only="true" async></script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,29 +15,44 @@
 <meta name="geo.placename" content="Bursa">
 <meta name="geo.position" content="40.1885;29.061">
 <meta name="ICBM" content="40.1885, 29.061">
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18612848799"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G6KQ7E766J"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
   gtag('js', new Date());
+  gtag('config', 'G-G6KQ7E766J');
   gtag('config', 'AW-18612848799', { allow_enhanced_conversions: true });
   (function () {
-    function telE164(v) { var d = String(v || '').replace(/\D/g, ''); if (d.indexOf('90') === 0) d = d.slice(2); if (d.charAt(0) === '0') d = d.slice(1); return d.length === 10 ? '+90' + d : ''; }
+    function cep() {
+      try { if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') return navigator.userAgentData.mobile; } catch (e) {}
+      var ua = navigator.userAgent || '';
+      return /iPhone|iPod/.test(ua) || (/Android/.test(ua) && /Mobile/.test(ua)) || /Windows Phone|IEMobile|Opera Mini/.test(ua);
+    }
+    function telE164(v) { var d = String(v || '').replace(/\D/g, ''); if (d.indexOf('0090') === 0) d = d.slice(4); else if (d.indexOf('90') === 0 && d.length === 12) d = d.slice(2); if (d.charAt(0) === '0') d = d.slice(1); return d.length === 10 ? '+90' + d : ''; }
+    function gonder(etiket, olay, ek) {
+      var p = { transport_type: 'beacon' }; for (var k in ek || {}) p[k] = ek[k];
+      gtag('event', olay, p);
+      gtag('event', 'conversion', { send_to: etiket, value: 1.0, currency: 'TRY', transport_type: 'beacon' });
+    }
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!a) return;
       var h = a.getAttribute('href') || '';
-      if (h.indexOf('tel:') === 0) gtag('event', 'conversion', { send_to: 'AW-18612848799/0CCECIKtpMUdEJ-RpqtF', value: 1.0, currency: 'TRY' });
-      else if (/wa\.me|whatsapp\.com/.test(h)) gtag('event', 'conversion', { send_to: 'AW-18612848799/sUjgCIWtpMUdEJ-RpqtF', value: 1.0, currency: 'TRY' });
+      if (h.indexOf('tel:') === 0) {
+        if (!cep()) { gtag('event', 'arama_tiklama_masaustu', { link_url: h, transport_type: 'beacon' }); return; }
+        gonder('AW-18612848799/0CCECIKtpMUdEJ-RpqtF', 'arama_tiklama', { link_url: h });
+      } else if (/(^|\/\/)(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)/.test(h) || h.indexOf('whatsapp://') === 0) {
+        gonder('AW-18612848799/sUjgCIWtpMUdEJ-RpqtF', 'whatsapp_tiklama', { link_url: h });
+      }
     }, true);
     document.addEventListener('submit', function (e) {
       var f = e.target; if (!f || !f.matches || !f.matches('form[data-wa]')) return;
       var tel = f.querySelector('[name="tel"]'), ad = f.querySelector('[name="ad"]');
       var ud = {}, p = telE164(tel && tel.value); if (p) ud.phone_number = p;
-      var n = ad ? ad.value.trim().split(/\s+/) : [];
-      if (n.length > 1) ud.address = { first_name: n.slice(0, -1).join(' '), last_name: n[n.length - 1], country: 'TR' };
+      var n = ad ? ad.value.trim().split(/\s+/).filter(Boolean) : [];
+      if (n.length) { ud.address = { first_name: n[0].toLocaleLowerCase('tr'), country: 'TR' }; if (n.length > 1) ud.address.last_name = n[n.length - 1].toLocaleLowerCase('tr'); }
       if (p) gtag('set', 'user_data', ud);
-      gtag('event', 'conversion', { send_to: 'AW-18612848799/sUjgCIWtpMUdEJ-RpqtF', value: 1.0, currency: 'TRY' });
+      gonder('AW-18612848799/sUjgCIWtpMUdEJ-RpqtF', 'generate_lead', { form_name: 'teklif_whatsapp' });
     }, true);
   })();
   window.ihApplyConsent = function (granted) {
@@ -64,29 +79,7 @@
 </head>
 <body>
 
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<div class="cf-turnstile" data-sitekey="0x4AAAAAADywaikVYfyY3rsu" data-size="invisible" data-callback="tsOnVerify" data-error-callback="tsOnError"></div>
-<script>
-function tsOnVerify(token) {
-  fetch('https://bursahurdaalimsatim-ts-verify.ozarihurdametal.workers.dev/ts-verify', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      token: token,
-      gclid: new URLSearchParams(location.search).get('gclid'),
-      page: location.pathname,
-      ua: navigator.userAgent
-    })
-  });
-}
-function tsOnError() {
-  fetch('https://bursahurdaalimsatim-ts-verify.ozarihurdametal.workers.dev/ts-verify', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ token: null, gclid: new URLSearchParams(location.search).get('gclid'), page: location.pathname, ua: navigator.userAgent })
-  });
-}
-</script>
+
 <div class="topbar">
   <div class="container">
     <div class="tb-left">
