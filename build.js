@@ -99,7 +99,7 @@ function tsOnError() {
 
 /* ---------- Google Tag Manager -----------------------------------------
    Özari Hurda Metal GTM kimliği. ------------------------------------------ */
-const GTM_ENABLED = true;
+const GTM_ENABLED = false; // eski sahibin GTM-W7G5NZM3 kapsayıcısı 2026-12-04 kaldırıldı
 const GTM_ID = 'GTM-W7G5NZM3';
 function gtmHead() {
   if (!GTM_ENABLED) return '';
