@@ -1,0 +1,13 @@
+{
+  "name": "Özari Hurda Metal",
+  "short_name": "Özari Hurda Metal",
+  "description": "Bursa genelinde demir, bakır, alüminyum, krom, çinko, kablo, akü ve sanayi hurdası alımı.",
+  "lang": "tr",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0c2a4d",
+  "icons": [
+    { "src": "img/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
